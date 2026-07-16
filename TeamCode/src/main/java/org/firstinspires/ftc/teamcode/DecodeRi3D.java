@@ -80,15 +80,15 @@ public class DecodeRi3D extends OpMode {
     // final double WAIT_TIME_SECONDS = 5; // used in wait case to give extra time to get it to full speed
 
 
-    public final double LAUNCHER_CLOSE_TARGET_VELOCITY = -470; //in ticks/second for the close goal.
-    public final double LAUNCHER_CLOSE_MIN_VELOCITY = 455; //minimum required to start a shot for close goal.
+    public final double LAUNCHER_CLOSE_TARGET_VELOCITY = -1880; //in ticks/second for the close goal.
+    public final double LAUNCHER_CLOSE_MIN_VELOCITY = -1820; //minimum required to start a shot for close goal.
 
-    public final double LAUNCHER_FAR_TARGET_VELOCITY =-603 ; //Target velocity for far goal
-    public final double LAUNCHER_FAR_MIN_VELOCITY = -680; //minimum required to start a shot for far goal.
+    public final double LAUNCHER_FAR_TARGET_VELOCITY =-1412 ; //Target velocity for far goal
+    public final double LAUNCHER_FAR_MIN_VELOCITY = -1720; //minimum required to start a shot for far goal.
     //-1437
     //-1307
-    public final double LAUNCHER_MEDIUM_TARGET_VELOCITY = -530; //in ticks/second for the close goal.
-    public final double LAUNCHER_MEDIUM_MIN_VELOCITY = -515;
+    public final double LAUNCHER_MEDIUM_TARGET_VELOCITY = -1012; //in ticks/second for the close goal.
+    public final double LAUNCHER_MEDIUM_MIN_VELOCITY = -1060;
 
     public double launcherTarget = LAUNCHER_CLOSE_TARGET_VELOCITY; //These variables allow
     public double launcherMin = LAUNCHER_CLOSE_MIN_VELOCITY;

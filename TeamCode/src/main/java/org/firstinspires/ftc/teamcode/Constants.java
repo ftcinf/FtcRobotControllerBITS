@@ -18,7 +18,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 public class Constants {
     public static FollowerConstants followerConstants = new FollowerConstants()
             .centripetalScaling(0)
-            .predictiveBrakingCoefficients(new PredictiveBrakingCoefficients(.2,0.07606,.001 ))
+            .predictiveBrakingCoefficients(new PredictiveBrakingCoefficients(.2,0.07606,.00053191 ))
             .headingPIDFCoefficients(new PIDFCoefficients(7.6961,0,.4536,0))
             .secondaryHeadingPIDFCoefficients(new PIDFCoefficients(3.4205,0,0.2376,0));
     public static PathConstraints pathConstraints = new PathConstraints(0.99, 100, 1, 1);
@@ -32,7 +32,7 @@ public class Constants {
     }
 
     public static MecanumConstants driveConstants = new MecanumConstants()
-            .maxPower(1)
+            .maxPower(.7)
             .rightFrontMotorName("motorFrontRight")
             .rightRearMotorName("motorBackRight")
             .leftRearMotorName("motorBackLeft")
