@@ -11,23 +11,27 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import static com.pedropathing.ivy.Scheduler.*;
 import static com.pedropathing.ivy.pedro.PedroCommands.*;
 import static com.pedropathing.ivy.groups.Groups.*;
+import org.firstinspires.ftc.teamcode.intake;
+
+
+
 
 @Autonomous(name = "testAuto", group = "Examples")
 public class testAuto extends LinearOpMode {
+    intake intake;
     private Follower follower;
-    private final Pose startPose = new Pose(72, 48, Math.toRadians(0)); // Start Pose of our robot. This is against the goal facing AWAY
-    private final Pose endPose = new Pose(72, 80, Math.toRadians(90));
-    private final Pose controlPoint1 = new Pose(113, 112);
-    private final Pose controlPoint2 = new Pose(30, 112);
+    private final Pose startPose = new Pose(56, 8, Math.toRadians(90)); // Start Pose of our robot. This is against the goal facing AWAY
+    private final Pose endPose = new Pose(56, 48, Math.toRadians(90));
+
     private PathChain forward, back;
 
     public void buildPaths() {
         forward = follower.pathBuilder()
-                .addPath(new BezierCurve(startPose,controlPoint1,endPose))
+                .addPath(new BezierLine(startPose,endPose))
                 .setLinearHeadingInterpolation(startPose.getHeading(), endPose.getHeading())
                 .build();
         back = follower.pathBuilder()
-                .addPath(new BezierCurve(endPose,controlPoint2,startPose))
+                .addPath(new BezierLine(endPose,startPose))
                 .setLinearHeadingInterpolation(endPose.getHeading(), startPose.getHeading())
                 .build();
         /* This is our grabPickup1 PathChain. We are using a single path with a BezierLine, which is a straight line. */
@@ -38,9 +42,10 @@ public class testAuto extends LinearOpMode {
                 /* Go To Score Command*/
                 follow(follower, forward),
                 /* Collect 3 Artifacts Command*/
-
+                intake.spinIn(),
                 follow(follower, back, true)
         );
+
 
     }
 

@@ -51,7 +51,7 @@ import static java.lang.Thread.sleep;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 /*
- * This file includes a teleop (driver-controlled) file for the goBILDA® Robot in 3 Days for the
+ * This file includes a teleop (driver-controlled) file for the goBILDA® hardware in 3 Days for the
  * 2025-2026 FIRST® Tech Challenge season DECODE™!
  */
 
@@ -75,7 +75,7 @@ public class DecodeRi3D extends OpMode {
     private Follower follower;
     final double FEED_TIME_SECONDS = 2; //The feeder servos run this long when a shot is requested.
     final double STOP_SPEED = 0.0; //We send this power to the servos when we want them to stop.
-    final double FULL_SPEED = -0.5;
+    final double FULL_SPEED = -0.3;
 
     // final double WAIT_TIME_SECONDS = 5; // used in wait case to give extra time to get it to full speed
 
