@@ -170,7 +170,6 @@ public class DecodeRi3D extends OpMode {
         initAprilTag();
 
         //PEDRO init
-        follower = Constants.createFollower(hardwareMap);
 
 
         launchState = LaunchState.IDLE;
@@ -382,7 +381,7 @@ public class DecodeRi3D extends OpMode {
         }
 
 
-        mecanumDrive(-gamepad1.left_stick_y, -gamepad1.left_stick_x, gamepad1.right_stick_x);
+        mecanumDrive(-gamepad1.left_stick_y/2, -gamepad1.left_stick_x/2, gamepad1.right_stick_x/2);
 
         /*
          * Here we give the user control of the speed of the launcher motor without automatically
@@ -438,7 +437,18 @@ public class DecodeRi3D extends OpMode {
                 leftLauncher.setVelocity(launcherTarget);
                 rightLauncher.setVelocity(launcherTarget);
             }
-
+        if (gamepad2.dpadUpWasPressed()) {
+            launcherTarget = launcherTarget+100;
+            launcherMin =  launcherMin+100;
+            leftLauncher.setVelocity(launcherTarget);
+            rightLauncher.setVelocity(launcherTarget);
+        }
+        else if(gamepad2.dpadDownWasPressed()) {
+            launcherTarget = launcherTarget-100;
+            launcherMin =  launcherMin-100;
+            leftLauncher.setVelocity(launcherTarget);
+            rightLauncher.setVelocity(launcherTarget);
+        }
             /*
              * Now we call our "Launch" function.
              */

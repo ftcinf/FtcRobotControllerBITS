@@ -1,74 +1,71 @@
 package org.firstinspires.ftc.teamcode; // make sure this aligns with class location
+import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
-import com.pedropathing.geometry.BezierCurve;
-import com.pedropathing.geometry.BezierLine;
-import com.pedropathing.geometry.Pose;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
-import com.pedropathing.paths.PathChain;
+import com.pedropathing.math.Pose;
+import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import static com.pedropathing.ivy.Scheduler.*;
-import static com.pedropathing.ivy.pedro.PedroCommands.*;
-import static com.pedropathing.ivy.groups.Groups.*;
-import org.firstinspires.ftc.teamcode.intake;
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 
+import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.commands.Commands.conditional;
+import static com.pedropathing.ivy.commands.Commands.instant;
+import static com.pedropathing.ivy.groups.Groups.sequential;
+import static com.pedropathing.ivy.pedro.PedroCommands.follow;
+import org.firstinspires.ftc.teamcode.Constants;
+import static com.pedropathing.api.Paths.*;
 
-
-@Autonomous(name = "testAuto", group = "Examples")
-public class testAuto extends LinearOpMode {
-    intake intake;
+@Autonomous
+public class testAuto extends OpMode {
     private Follower follower;
-    private final Pose startPose = new Pose(56, 8, Math.toRadians(90)); // Start Pose of our robot. This is against the goal facing AWAY
-    private final Pose endPose = new Pose(56, 48, Math.toRadians(90));
-
-    private PathChain forward, back;
-
-    public void buildPaths() {
-        forward = follower.pathBuilder()
-                .addPath(new BezierLine(startPose,endPose))
-                .setLinearHeadingInterpolation(startPose.getHeading(), endPose.getHeading())
-                .build();
-        back = follower.pathBuilder()
-                .addPath(new BezierLine(endPose,startPose))
-                .setLinearHeadingInterpolation(endPose.getHeading(), startPose.getHeading())
-                .build();
-        /* This is our grabPickup1 PathChain. We are using a single path with a BezierLine, which is a straight line. */
+    private Intake intake;
+    private Hopper hopper;
+    private Flywheel flywheel;
+    private final PoseFactory poseFactory = PoseFactory.degrees();
+    // Poses
+    private final Pose startPose = poseFactory.of(24, 24, 0);
+    private final Pose scorePose = poseFactory.of(48, 48, 90);
+    private final Pose parkPose = poseFactory.of(72, 48, 90);
+    // Path methods
+    private Path startToScore() {
+        return line(startPose, scorePose).linear(startPose, scorePose);
     }
-
-    public Command autoRoutine() {
+    private Path park(){
+        return line(scorePose, parkPose).linear(scorePose, parkPose);
+    }
+    private Command autoRoutine() {
         return sequential(
-                /* Go To Score Command*/
-                follow(follower, forward),
-                /* Collect 3 Artifacts Command*/
-                intake.spinIn(),
-                follow(follower, back, true)
+                follow(follower, startToScore()),
+                instant(intake::on),
+                instant(flywheel::on),
+                instant(hopper::on),
+                // Add mechanism commands here.
+                follow(follower, park())
         );
-
-
     }
-
     @Override
-    public void runOpMode() {
-        //These will run when the OpMode is initiated
+    public void init() {
         Scheduler.reset();
-        follower = Constants.createFollower(hardwareMap);
-        buildPaths();
-        follower.setStartingPose(startPose);
-        waitForStart();
-        //We schedule all our commands when we start the OpMode
-        schedule(autoRoutine());
-        while (opModeIsActive()) {
-            //Update the follower and execute the scheduler every loop
-            follower.update();
-            Scheduler.execute();
-            // Feedback to Driver Hub for debugging
-            telemetry.addData("x", follower.getPose().getX());
-            telemetry.addData("y", follower.getPose().getY());
-            telemetry.addData("heading", follower.getPose().getHeading());
-            telemetry.update();
-        }
+        follower = Constants.create(hardwareMap);
+        follower.setPose(startPose);
+        follower.update();
+        intake = new Intake(hardwareMap);
+        hopper = new Hopper(hardwareMap);
+        flywheel = new Flywheel(hardwareMap);
     }
+    //@Override
+    public void start() {
+        schedule(autoRoutine());
+    }
+    //@Override
+    public void loop() {
+        follower.update();
+        Scheduler.execute();
+        // add your other methods needed in the loop here
 
+        telemetry.addData("Follower Mode", follower.mode());
+        telemetry.update();
+    }
 }
