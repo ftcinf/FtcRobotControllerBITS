@@ -202,7 +202,8 @@
 //        motorBackLeft.setZeroPowerBehavior(BRAKE);
 //        motorBackRight.setZeroPowerBehavior(BRAKE);
 //        motorFrontRight.setZeroPowerBehavior(BRAKE);
-//
+//        leftLauncher.setZeroPowerBehavior(BRAKE);
+//        rightLauncher.setZeroPowerBehavior(BRAKE);
 //
 //        leftLauncher.setDirection(DcMotorSimple.Direction.REVERSE);
 //        rightLauncher.setDirection(DcMotorSimple.Direction.FORWARD);
@@ -224,12 +225,8 @@
 //         * slow down much faster when it is coasting. This creates a much more controllable
 //         * drivetrain. As the robot stops much quicker.
 //         */
-//        motorFrontLeft.setZeroPowerBehavior(BRAKE);
-//        motorFrontRight.setZeroPowerBehavior(BRAKE);
-//        motorBackLeft.setZeroPowerBehavior(BRAKE);
-//        motorBackRight.setZeroPowerBehavior(BRAKE);
-//        leftLauncher.setZeroPowerBehavior(BRAKE);
-//        rightLauncher.setZeroPowerBehavior(BRAKE);
+//
+//
 //
 //        /*
 //         * set Feeders to an initial value to initialize the servo controller
