@@ -2,22 +2,25 @@ package org.firstinspires.ftc.teamcode;
 import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
 
 import com.pedropathing.follower.Follower;
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 
 public class Flywheel {
     private Follower follower;
     public final DcMotorEx Flywheelmotor;
-    double SHOOTER_VELOCITY = 1;
-    double SHOOTER_MIN_VELOCITY = 0;
+    double SHOOTER_VELOCITY = -1600;
+    double SHOOTER_MIN_VELOCITY = -1580;
 
     public Flywheel(HardwareMap hardwareMap) {
-        Flywheelmotor = hardwareMap.get(DcMotorEx.class, "Flywheel");
+        Flywheelmotor = hardwareMap.get(DcMotorEx.class, "shooter");
+        Flywheelmotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(300, 0, 0, 10));
     }
 
     public void on() {
-        Flywheelmotor.setVelocity(1);
+        Flywheelmotor.setVelocity(SHOOTER_VELOCITY);
     }
 
     public void off() {

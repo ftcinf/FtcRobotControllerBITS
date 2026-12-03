@@ -14,10 +14,10 @@ public class TrafficLight {
     }
 
     public void on() {
-        TrafficLight.setPosition(1);
+        TrafficLight.setPosition(0);
     }
 
     public void off() {
-        TrafficLight.setPosition(0);
+        TrafficLight.setPosition(1);
     }
 }
