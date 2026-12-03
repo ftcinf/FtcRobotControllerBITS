@@ -26,11 +26,11 @@ public class CameraRed {
     public double TX = 0;
     public double TY = 0;
     public double TA = 0;
-    public double ROLL = 0;
-    public double strafe = 0;
-    double headingError = 0;
-    public final double TURN_GAIN = 0.05;
-    public final double MAX_AUTO_TURN = 0.3;
+//    public double ROLL = 0;
+//    public double strafe = 0;
+//    double headingError = 0;
+//    public final double TURN_GAIN = 0.05;
+//    public final double MAX_AUTO_TURN = 0.3;
     double ID = 0;
     String SIDE = "not Identified";
     public boolean TIPPED = false;
